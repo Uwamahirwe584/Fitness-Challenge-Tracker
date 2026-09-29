@@ -1,0 +1,8 @@
+<% String _gtitle = g.getTitle() == null ? "" : g.getTitle().replace("'", "\\'");
+   String _gdesc = g.getDescription() == null ? "" : g.getDescription().replace("'", "\\'");
+   String _gOC = "openEditGoal(" + g.getGoalId() + ", '" + _gtitle + "', '" + _gdesc + "', " + g.getTargetValue() + ", '" + g.getDeadline() + "', '" + g.getStatus() + "')";
+%>
+                                                                                                <button class="btn-edit" title="Edit"
+                                                                                                    onclick="<%= _gOC %>">
+                                                                                                    <i class="bi bi-pencil"></i> Edit
+                                                                                                </button>

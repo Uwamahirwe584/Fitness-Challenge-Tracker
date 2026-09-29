@@ -1,0 +1,32 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="java.util.List,java.util.Map,com.fitness.model.*" %>
+<% 
+    User adminUser = (User) session.getAttribute("user");
+    if (adminUser == null || !"ADMIN".equals(adminUser.getRole())) {
+        response.sendRedirect("login");
+        return;
+    }
+
+    String view = (String) request.getAttribute("view");
+    if (view == null) view = request.getParameter("view");
+    if (view != null) view = view.trim();
+    if (view == null || view.isEmpty()) view = "dashboard";
+
+    int totalUsers = (request.getAttribute("totalUsers") != null) ? (Integer) request.getAttribute("totalUsers") : 0;
+    int adminCount = (request.getAttribute("adminCount") != null) ? (Integer) request.getAttribute("adminCount") : 0;
+    int regularUsers = (request.getAttribute("regularUsers") != null) ? (Integer) request.getAttribute("regularUsers") : 0;
+    int totalGoals = (request.getAttribute("totalGoals") != null) ? (Integer) request.getAttribute("totalGoals") : 0;
+    int totalActivities = (request.getAttribute("totalActivities") != null) ? (Integer) request.getAttribute("totalActivities") : 0;
+    int totalNutrition = (request.getAttribute("totalNutrition") != null) ? (Integer) request.getAttribute("totalNutrition") : 0;
+
+    @SuppressWarnings("unchecked") List<User> allUsers = (List<User>) request.getAttribute("allUsers");
+    @SuppressWarnings("unchecked") List<Goal> allGoals = (List<Goal>) request.getAttribute("allGoals");
+    @SuppressWarnings("unchecked") List<Activity> allActivities = (List<Activity>) request.getAttribute("allActivities");
+    @SuppressWarnings("unchecked") List<Nutrition> allNutrition = (List<Nutrition>) request.getAttribute("allNutrition");
+    @SuppressWarnings("unchecked") Map<Integer,String> usernameMap = (Map<Integer,String>) request.getAttribute("usernameMap");
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin &mdash; Fitness Challenge Tracker</title>
