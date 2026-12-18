@@ -1,0 +1,378 @@
+openapi: 3.0.3
+info:
+  title: Fitness Challenge Tracker API
+  version: 1.0.0
+  description: >-
+    REST API for activities, goals, and nutrition records. The PHP front
+    controller selects a resource with the required `route` query parameter.
+    Sign in to the application before calling the API and preserve the
+    `PHPSESSID` session cookie.
+servers:
+  - url: http://localhost/Fitness%20Challenge%20Tracker/php/index.php
+    description: XAMPP local server
+security:
+  - PhpSession: []
+tags:
+  - name: Fitness resources
+    description: CRUD operations for activities, goals, and nutrition logs
+paths:
+  /:
+    get:
+      tags: [Fitness resources]
+      summary: List records or retrieve one owned record
+      operationId: listOrGetResource
+      parameters:
+        - $ref: '#/components/parameters/route'
+        - $ref: '#/components/parameters/optionalId'
+      responses:
+        '200':
+          description: Collection or one resource
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/CollectionResponse'
+                  - $ref: '#/components/schemas/ItemResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [Fitness resources]
+      summary: Create a record
+      operationId: createResource
+      parameters:
+        - $ref: '#/components/parameters/route'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/ActivityInput'
+                - $ref: '#/components/schemas/GoalInput'
+                - $ref: '#/components/schemas/NutritionInput'
+            examples:
+              activity:
+                summary: Create an activity
+                value:
+                  activity_type: Running
+                  duration_minutes: 30
+                  calories_burned: 250
+                  activity_date: '2026-12-17'
+              goal:
+                summary: Create a goal
+                value:
+                  title: Run 100km
+                  description: Monthly target
+                  target_value: 100
+                  startdate: '2026-12-01'
+                  deadline: '2027-01-31'
+                  status: PENDING
+              nutrition:
+                summary: Create a nutrition log
+                value:
+                  food_item: Oatmeal
+                  calories_consumed: 350
+                  log_date: '2026-12-17'
+      responses:
+        '201':
+          description: Record created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '415':
+          $ref: '#/components/responses/UnsupportedMedia'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      tags: [Fitness resources]
+      summary: Replace a record
+      description: Send all required fields for the selected resource.
+      operationId: replaceResource
+      parameters:
+        - $ref: '#/components/parameters/route'
+        - $ref: '#/components/parameters/requiredId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/ActivityInput'
+                - $ref: '#/components/schemas/GoalInput'
+                - $ref: '#/components/schemas/NutritionInput'
+      responses:
+        '200':
+          description: Record updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '415':
+          $ref: '#/components/responses/UnsupportedMedia'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [Fitness resources]
+      summary: Update a record
+      description: Current implementation requires the complete resource body.
+      operationId: updateResource
+      parameters:
+        - $ref: '#/components/parameters/route'
+        - $ref: '#/components/parameters/requiredId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/ActivityInput'
+                - $ref: '#/components/schemas/GoalInput'
+                - $ref: '#/components/schemas/NutritionInput'
+      responses:
+        '200':
+          description: Record updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '415':
+          $ref: '#/components/responses/UnsupportedMedia'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [Fitness resources]
+      summary: Delete a record
+      description: >-
+        Regular users cannot delete activities. ADMIN and MANAGER roles can
+        delete activities; users can delete their own goals and nutrition logs.
+      operationId: deleteResource
+      parameters:
+        - $ref: '#/components/parameters/route'
+        - $ref: '#/components/parameters/requiredId'
+      responses:
+        '200':
+          description: Record deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+components:
+  securitySchemes:
+    PhpSession:
+      type: apiKey
+      in: cookie
+      name: PHPSESSID
+      description: Session cookie returned by the application login flow.
+  parameters:
+    route:
+      name: route
+      in: query
+      required: true
+      description: Resource selected by the PHP front controller.
+      schema:
+        type: string
+        enum: [api/activities, api/goals, api/nutrition]
+      example: api/activities
+    optionalId:
+      name: id
+      in: query
+      required: false
+      description: Omit for a collection or include to retrieve one owned record.
+      schema:
+        type: integer
+        minimum: 1
+    requiredId:
+      name: id
+      in: query
+      required: true
+      description: ID of an owned record.
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error: Authentication required.
+    Forbidden:
+      description: The signed-in role cannot perform this operation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error: Users cannot delete activities.
+    BadRequest:
+      description: Invalid JSON body
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error: Request body must contain valid JSON.
+    UnsupportedMedia:
+      description: Content-Type must be application/json
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error: Content-Type must be application/json.
+    NotFound:
+      description: Record was not found or is not owned by the signed-in user
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error: Record not found.
+    ValidationError:
+      description: A query parameter or request field failed validation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationErrorResponse'
+          example:
+            error: Invalid input.
+            details:
+              activity_type: Required string, up to 50 characters.
+    InternalError:
+      description: Request could not be completed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error: The request could not be completed.
+  schemas:
+    ActivityInput:
+      type: object
+      required: [activity_type, duration_minutes, calories_burned, activity_date]
+      properties:
+        activity_type:
+          type: string
+          maxLength: 50
+        duration_minutes:
+          type: integer
+          minimum: 0
+        calories_burned:
+          type: integer
+          minimum: 0
+        activity_date:
+          type: string
+          format: date
+    GoalInput:
+      type: object
+      required: [title, target_value, startdate, deadline]
+      properties:
+        title:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        target_value:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+        startdate:
+          type: string
+          format: date
+        deadline:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [PENDING, IN_PROGRESS, COMPLETED, OVERDUE]
+          default: PENDING
+    NutritionInput:
+      type: object
+      required: [food_item, calories_consumed, log_date]
+      properties:
+        food_item:
+          type: string
+          maxLength: 100
+        calories_consumed:
+          type: integer
+          minimum: 0
+        log_date:
+          type: string
+          format: date
+    CollectionResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+    ItemResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+    MessageResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    ValidationErrorResponse:
+      type: object
+      required: [error, details]
+      properties:
+        error:
+          type: string
+        details:
+          type: object
+          additionalProperties:
+            type: string

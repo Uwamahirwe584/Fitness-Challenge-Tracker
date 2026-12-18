@@ -1,0 +1,18 @@
+RewriteEngine On
+
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^(config|scripts)(/|$) - [F,L]
+
+RewriteRule ^api/health$ index.php?route=api/health [END,QSA]
+RewriteRule ^api/auth/login$ index.php?route=api/auth/login [END,QSA]
+RewriteRule ^api/auth/register$ index.php?route=api/auth/register [END,QSA]
+RewriteRule ^api/users/me$ index.php?route=api/users/me [END,QSA]
+RewriteRule ^api/(activities|goals|nutrition|users)/([0-9]+)$ index.php?route=api/$1&id=$2 [END,QSA]
+RewriteRule ^api/(activities|goals|nutrition|users)$ index.php?route=api/$1 [END,QSA]

@@ -62,7 +62,7 @@ CREATE TABLE `goals` (
   `current_value` decimal(10,2) DEFAULT 0.00,
   `startdate` date DEFAULT NULL,
   `deadline` date DEFAULT NULL,
-  `status` enum('PENDING','IN_PROGRESS','COMPLETED') DEFAULT 'PENDING'
+  `status` enum('PENDING','IN_PROGRESS','COMPLETED','OVERDUE') DEFAULT 'PENDING'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -119,6 +119,7 @@ CREATE TABLE `users` (
   `age` int(11) DEFAULT NULL,
   `weight_kg` decimal(5,2) DEFAULT NULL,
   `height_cm` decimal(5,2) DEFAULT NULL,
+  `profile_photo` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -127,13 +128,13 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `username`, `password`, `email`, `full_name`, `role`, `age`, `weight_kg`, `height_cm`, `created_at`) VALUES
-(1, 'admin', 'admin123', 'admin@fitness.com', 'System Administrator', 'ADMIN', NULL, NULL, NULL, '2026-02-18 19:36:11'),
-(2, 'johndoe', 'user123', 'john@fitness.com', 'John Doe', 'USER', 25, 75.50, 180.00, '2026-02-18 19:36:11'),
-(3, 'testuser', 'test123', 'test_1771487495076@test.com', 'Test User', 'USER', NULL, NULL, NULL, '2026-02-19 07:51:35'),
-(4, 'manager', 'manager123', 'manager@gmail.com', 'manager', 'MANAGER', NULL, NULL, NULL, '2026-02-19 08:09:29'),
-(5, 'ange', 'ange123', 'ange@gmail.com', 'ange Smith', 'USER', 22, 60.00, 165.00, '2026-02-22 17:41:00'),
-(6, 'bob', 'bob123', 'bob@gmail.com', 'Bob Johnson', 'USER', 30, 85.50, 175.00, '2026-02-22 17:41:00'),
-(7, 'charlie', 'charlie123', 'charlie@gmail.com', 'Charlie Brown', 'USER', 28, 70.00, 172.00, '2026-02-22 17:41:00');
+(1, 'admin', '$2y$10$lm5dS0bD0X8XnB0VX9yfe.cQ.4aQKpImxFs2ipGfxlP1IbfgyFDe6', 'admin@fitness.com', 'System Administrator', 'ADMIN', NULL, NULL, NULL, '2026-02-18 19:36:11'),
+(2, 'johndoe', '$2y$10$jfg6EPAEC5YyCi3F/Z/3Eu/dEY5qftOEWPqS4NUn7GejyVknlnIKK', 'john@fitness.com', 'John Doe', 'USER', 25, 75.50, 180.00, '2026-02-18 19:36:11'),
+(3, 'testuser', '$2y$10$T0rFRxIVcW9nVNMvavNz5eYM2jzctBdgle7LwYcfiHS4F6Jb2ikti', 'test_1771487495076@test.com', 'Test User', 'USER', NULL, NULL, NULL, '2026-02-19 07:51:35'),
+(4, 'manager', '$2y$10$w3sxf2BDYKDN8vf2LfjOu.RGkKpdXWfA4Hbv7tmRj5bjYI2/LJrFS', 'manager@gmail.com', 'manager', 'MANAGER', NULL, NULL, NULL, '2026-02-19 08:09:29'),
+(5, 'ange', '$2y$10$s2NwJY9Bmgea5yOvBDR0ne/G.J5kf0MvsByXE9UnuF6eN3ryvhKe.', 'ange@gmail.com', 'ange Smith', 'USER', 22, 60.00, 165.00, '2026-02-22 17:41:00'),
+(6, 'bob', '$2y$10$S6rXHvZxazxBL1CnNGtr6uTLbWAmydh/vedTvG/BLJhp5D4L8D/W.', 'bob@gmail.com', 'Bob Johnson', 'USER', 30, 85.50, 175.00, '2026-02-22 17:41:00'),
+(7, 'charlie', '$2y$10$0tGywb3cFMFCtUv3r.Lo3uhk4kC.JZ5cDkBbgUey4dK9WYE/D77Um', 'charlie@gmail.com', 'Charlie Brown', 'USER', 28, 70.00, 172.00, '2026-02-22 17:41:00');
 
 --
 -- Indexes for dumped tables

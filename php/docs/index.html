@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fitness Challenge Tracker API Documentation</title>
+    <link rel="stylesheet" href="../node_modules/swagger-ui-dist/swagger-ui.css">
+    <style>
+        body { margin: 0; background: #fafafa; }
+        .swagger-instructions {
+            max-width: 1460px;
+            margin: 20px auto 0;
+            padding: 14px 20px;
+            border-radius: 6px;
+            background: #e8f4fd;
+            border: 1px solid #b8d9ed;
+            color: #244b60;
+            font-family: Arial, sans-serif;
+        }
+        .swagger-instructions strong { color: #1f2937; }
+    </style>
+</head>
+<body>
+<div class="swagger-instructions">
+    <strong>How to test:</strong>
+    1) Run <code>POST /api/auth/login</code>, choose the <code>manager</code> example
+    to test the MANAGER account, 2) the bearer token is added automatically,
+    3) run protected endpoints with <code>Try it out</code>.
+</div>
+<div id="swagger-ui"></div>
+<script src="../node_modules/swagger-ui-dist/swagger-ui-bundle.js"></script>
+<script>
+window.onload = () => {
+    const ui = SwaggerUIBundle({
+        url: '../openapi.yaml',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        tryItOutEnabled: true,
+        persistAuthorization: true,
+        displayRequestDuration: true,
+        filter: true,
+        presets: [SwaggerUIBundle.presets.apis],
+        layout: 'BaseLayout',
+        responseInterceptor: (response) => {
+            const token = response.obj?.data?.access_token;
+            if (token) {
+                ui.preauthorizeApiKey('bearerAuth', token);
+            }
+            return response;
+        }
+    });
+};
+</script>
+</body>
+</html>

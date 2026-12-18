@@ -1,0 +1,5 @@
+.env
+php/.env
+php/.env.local
+php/node_modules/
+swagger/node_modules/

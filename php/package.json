@@ -1,0 +1,20 @@
+{
+  "name": "fitness-challenge-tracker-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.php",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('Swagger UI assets ready')\"",
+    "test": "node -e \"const fs=require('fs'); const p='node_modules/swagger-ui-dist/swagger-ui-bundle.js'; if(!fs.existsSync(p)) throw new Error('Swagger UI assets missing'); console.log('Swagger UI assets OK')\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "swagger-ui-dist": "^5.36.0"
+  }
+}
