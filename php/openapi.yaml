@@ -6,8 +6,8 @@ info:
     REST API for authentication, goals, activities, nutrition, and user administration.
     Protected endpoints require `Authorization: Bearer <access_token>`.
 servers:
-  - url: http://localhost/Fitness%20Challenge%20Tracker/php
-    description: Accessible local XAMPP API base URL
+  - url: https://fitness-challenge-tracker.ethiodeploy.xyz
+    description: Production API base URL
 tags:
   - name: Authentication
   - name: Users
@@ -93,7 +93,7 @@ paths:
                   status: ok
                   database: connected
                   environment: production
-                  api_base_url: http://localhost/Fitness%20Challenge%20Tracker/php
+                  api_base_url: https://fitness-challenge-tracker.ethiodeploy.xyz
                   timestamp: "2026-12-17T18:00:00Z"
         "503":
           description: API or database is unavailable
