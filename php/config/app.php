@@ -7,7 +7,7 @@ return [
     'debug' => $debug,
     'timezone' => getenv('APP_TIMEZONE') ?: 'Africa/Kigali',
     'api_base_url' => rtrim(
-        getenv('API_BASE_URL') ?: 'http://localhost/Fitness%20Challenge%20Tracker/php',
+        getenv('API_BASE_URL') ?: 'https://fitness-challenge-tracker.ethiodeploy.xyz',
         '/'
     ),
 ];
